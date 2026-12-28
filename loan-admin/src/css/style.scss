@@ -52,6 +52,10 @@ a {
     &-children {
       >div {
         height: auto !important;
+        &:first-child {
+          width: 100% !important;
+          justify-content: center !important;
+        }
       }
     }
     }
@@ -176,6 +180,9 @@ a {
       &-content {
         min-height: 304px;
       }
+      .ant-page-header-heading-title {
+        white-space: inherit !important;
+      }
     }
   }
   &-spin {
@@ -242,6 +249,9 @@ a {
         left: 0 !important;
         top: 0 !important;
         border-radius: 0 !important;
+        flex: inherit !important;
+        max-width: inherit !important;
+        width: 100%;
       }
     }
     &-descriptions {
@@ -271,6 +281,13 @@ a {
         display: flex;
         flex-wrap: wrap;
         border: 0 !important;
+      }
+    }
+    &-drawer {
+      &-content {
+        &-wrapper {
+          width: 300px !important;
+        }
       }
     }
   }
