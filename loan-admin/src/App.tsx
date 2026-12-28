@@ -17,7 +17,7 @@ import routerProvider, {
   UnsavedChangesNotifier,
 } from "@refinedev/react-router";
 import { App as AntdApp } from "antd";
-import { BrowserRouter, Outlet, Route, Routes } from "react-router";
+import { HashRouter, Outlet, Route, Routes } from "react-router";
 import { Header } from "./components/header";
 import { ColorModeContextProvider } from "./contexts/color-mode";
 import {
@@ -56,7 +56,7 @@ import './css/style.css';
 const CustomTitle = () => {
   return (
     <a
-      href="/"
+      href={import.meta.env.BASE_URL}
       style={{
         display: "block",
         margin: "0 auto",
@@ -66,7 +66,7 @@ const CustomTitle = () => {
       }}
     >
       <img
-        src="/logo.png"
+        src={`${import.meta.env.BASE_URL}logo.png`}
         alt="Heibai Pay"
         style={{
           width: 100,
@@ -79,7 +79,7 @@ const CustomTitle = () => {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <RefineKbarProvider>
         <AntdApp>
           <ConfigProvider
@@ -188,7 +188,7 @@ function App() {
                         <ThemedLayout
                           Header={Header}
                           Sider={(props) => (
-                            <ThemedSider {...props} fixed Title={CustomTitle} width={320} />
+                            <ThemedSider {...props} fixed Title={CustomTitle} />
                           )}
                         >
                           <Outlet />
@@ -265,7 +265,7 @@ function App() {
           </ConfigProvider>
         </AntdApp>
       </RefineKbarProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
