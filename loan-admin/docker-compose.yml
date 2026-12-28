@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  debtback_frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: debtback_frontend
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8087}:80"
+    networks:
+      - debtback_network
+
+networks:
+  debtback_network:
+    driver: bridge
